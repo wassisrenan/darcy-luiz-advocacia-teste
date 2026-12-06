@@ -1,0 +1,36 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "darcy-teste-legaltech",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-06",
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    }
+  },
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "EDGE_RATE_LIMITER",
+        "class_name": "EdgeRateLimiter"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["EdgeRateLimiter"]
+    }
+  ],
+  "vars": {
+    "ENVIRONMENT": "production",
+    "SECURITY_POSTURE": "owasp-strict-zero-cost"
+  }
+}
